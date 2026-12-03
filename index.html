@@ -287,6 +287,20 @@ a.project-body { color: inherit; text-decoration: none; }
 .pm-dots i:nth-child(2) { animation-delay: .2s; } .pm-dots i:nth-child(3) { animation-delay: .4s; }
 @keyframes pmDot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .pm-dots i { animation: none; opacity: .7; } }
+.faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.faq-item { border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+.faq-item summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; font-size: 14px; font-weight: 600; line-height: 1.4;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-icon { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
+.faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: var(--accent-text); transition: transform .25s ease; }
+.faq-icon::after { transform: rotate(90deg); }
+.faq-item[open] .faq-icon::after { transform: rotate(0); }
+.faq-item p { margin: 0; padding: 0 16px 16px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.faq-item[open] p { animation: faqIn .25s ease; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .project-body { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 16px; }
 .project-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
 .project-tag { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
@@ -428,6 +442,41 @@ a.project-body { color: inherit; text-decoration: none; }
     <div class="projects-more">
       <span class="pm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <p>Mais projetos prontos entrarão em breve no portfólio.</p>
+    </div>
+  </section>
+
+  <section class="portfolio faq" aria-labelledby="faq-titulo">
+    <h2 class="section-title" id="faq-titulo">Perguntas frequentes</h2>
+    <p class="section-sub">Tire suas dúvidas antes de pedir o orçamento.</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Quanto tempo leva para meu site ficar pronto?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Uma Landing Page fica pronta em até 30 dias, depois que recebo as informações do seu negócio. Sites completos levam de 30 a 60 dias, conforme o número de páginas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Preciso ter domínio e hospedagem?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Não. Eu cuido da configuração do domínio e da hospedagem para você. Se você já tiver um domínio, uso o seu. Se não tiver, te oriento a registrar um com o nome da sua empresa.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Tem mensalidade?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Sim. A hospedagem tem um valor mensal, que mantém o seu site no ar, rápido e seguro. Além dela, você pode contratar a manutenção mensal opcional, que cobre ajustes, atualizações e suporte.</p>
+      </details>
+      <details class="faq-item">
+        <summary>O site funciona bem no celular?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Sim. Todos os projetos são pensados primeiro para o celular, que é de onde vem a maior parte dos seus clientes, principalmente quando o tráfego vem do Instagram.</p>
+      </details>
+      <details class="faq-item">
+        <summary>E se eu quiser mudar algo depois que ficar pronto?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Durante o projeto, você tem 3 rodadas de ajustes incluídas. Depois da entrega, pequenas alterações são feitas sem custo por 30 dias. Após esse período, os ajustes entram na manutenção mensal ou são orçados à parte.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Qual a diferença entre Landing Page, Site completo e BioSite?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <p><strong>Landing Page:</strong> uma página focada em um único objetivo, como agendar, pedir orçamento ou comprar.<br><strong>Site completo:</strong> várias páginas, para empresas que precisam apresentar serviços, equipe e história.<br><strong>BioSite:</strong> a página de links da bio do Instagram, com a sua cara e não com a de uma plataforma genérica.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Vocês criam e-mails profissionais com o domínio da minha empresa?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <p>Sim. Configuro e-mails no padrão contato@suaempresa.com.br, vendas@suaempresa.com.br ou com o nome de cada pessoa da equipe. Isso passa mais credibilidade para o seu cliente do que um Gmail ou Hotmail e deixa tudo padronizado com a identidade do seu site.</p>
+      </details>
     </div>
   </section>
 
