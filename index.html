@@ -126,13 +126,10 @@ html, body, body * {
 .avatar {
   width: 92px; height: 92px; flex-shrink: 0;
   border-radius: 999px;
-  padding: 2px;
-  background: var(--accent);
 }
 .avatar img {
   width: 100%; height: 100%; display: block;
   border-radius: 999px;
-  border: 3px solid var(--bg);
   object-fit: cover; object-position: 50% 50%;
   background: var(--card);
 }
@@ -357,21 +354,19 @@ a.project-body { color: inherit; text-decoration: none; }
 .profile-info { align-items: center; }
 .hero-sub { margin-top: -12px !important; }
 .hero-h { margin-top: 10px !important; }
+.vsl + .hero-cta { margin-top: -4px; }
 .hero-proofs { justify-content: center; }
 .hero-h { font-size: clamp(22px, 7vw, 34px); }
 .hero-h span { display: block; white-space: nowrap; }
 .hero-cta { width: 65%; margin-left: auto; margin-right: auto; padding: 15px 10px; font-size: 14px; white-space: nowrap; gap: 6px; }
 
 @media (max-width: 379px) { .hero-sub { font-size: 13.5px; } .hero-cta { font-size: 13px; width: 72%; } }
-.vsl { position: relative; display: block; width: 100%; margin: 22px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #000; cursor: pointer; aspect-ratio: 16 / 9; box-shadow: 0 10px 34px var(--glow-soft); }
-.vsl img, .vsl video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.vsl::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.25); pointer-events: none; }
-.vsl.playing::before { display: none; }
-.vsl-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 1; display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; animation: badgeRing 2s ease-out infinite; }
-.vsl-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--accent); }
-.vsl-icon svg { margin-left: 2px; }
-.vsl.playing { cursor: default; }
-@media (prefers-reduced-motion: reduce) { .vsl-play { animation: none; } }
+.vsl { position: relative; width: 100%; margin: -4px 0 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 10px 34px var(--glow-soft); }
+.vsl video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.vsl-time { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.55); color: rgba(255,255,255,.85); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+.vsl-sound { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; animation: badgeRing 2s ease-out infinite; }
+.vsl-sound.hide { display: none; }
+@media (prefers-reduced-motion: reduce) { .vsl-sound { animation: none; } }
 </style>
 </head>
 <body>
@@ -396,13 +391,11 @@ a.project-body { color: inherit; text-decoration: none; }
     </div>
     <h2 class="hero-h">Sites que transformam<span>seguidores em clientes.</span></h2>
     <p class="hero-sub">Landing Pages, Sites e BioSites com copy, design e estratégia para empresas e profissionais que querem vender mais pelo digital.</p>
-    <ul class="hero-proofs">
-      <li><b>✓</b> Feito para o celular</li><li><b>✓</b> Copy estratégica</li><li><b>✓</b> Leads no WhatsApp</li>
-    </ul>
-    <button class="vsl" type="button" id="vsl" aria-label="Assistir vídeo de apresentação">
-      <img src="media/vsl-poster.jpg" alt="" width="1280" height="720">
-      <span class="vsl-play"><span class="vsl-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Assista em 45s</span>
-    </button>
+    <div class="vsl" id="vsl">
+      <video id="vsl-video" src="media/vsl.mp4" poster="media/vsl-poster.jpg" autoplay muted playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
+      <span class="vsl-time" id="vsl-time">0:45</span>
+      <button class="vsl-sound" id="vsl-sound" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Toque para ativar o som</button>
+    </div>
     <a class="hero-cta" href="https://wa.me/559991953102?text=Ol%C3%A1%2C%20eu%20vim%20do%20Instagram%20e%20gostaria%20de%20um%20or%C3%A7amento!" target="_blank" rel="noopener">Solicitar orçamento grátis<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
     <a class="hero-link" href="#portfolio-titulo">Ver projetos ↓</a>
   </section>
@@ -564,13 +557,26 @@ a.project-body { color: inherit; text-decoration: none; }
 </script>
 <script>
 (function(){
-  var b=document.getElementById('vsl'); if(!b) return;
-  b.addEventListener('click',function(){
-    if(b.classList.contains('playing')) return;
-    b.classList.add('playing');
-    b.innerHTML='<video src="media/vsl.mp4" poster="media/vsl-poster.jpg" playsinline controls autoplay preload="auto"></video>';
-    var v=b.querySelector('video'); v.play().catch(function(){});
+  var v=document.getElementById('vsl-video'); if(!v) return;
+  var t=document.getElementById('vsl-time'), snd=document.getElementById('vsl-sound');
+  function fmt(x){ x=Math.max(0,Math.ceil(x)); return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2); }
+  function tick(){ if(v.duration) t.textContent=fmt(v.duration-v.currentTime); }
+  v.addEventListener('timeupdate',tick); v.addEventListener('loadedmetadata',tick);
+  v.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+  var last=0; v.addEventListener('timeupdate',function(){ if(v.currentTime>last) last=v.currentTime; });
+  v.addEventListener('seeking',function(){ if(Math.abs(v.currentTime-last)>1) v.currentTime=last; });
+  v.addEventListener('pause',function(){ if(!v.ended) v.play().catch(function(){}); });
+  function unmute(){
+    v.muted=false; v.volume=1; v.play().catch(function(){});
+    snd.classList.add('hide');
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.removeEventListener(ev,unmute,true); });
+  }
+  v.muted=false;
+  v.play().then(function(){ snd.classList.add('hide'); }).catch(function(){
+    v.muted=true; v.play().catch(function(){});
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,unmute,true); });
   });
+  v.addEventListener('volumechange',function(){ if(!snd.classList.contains('hide')) return; if(v.muted||v.volume<1){ v.muted=false; v.volume=1; } });
 })();
 </script>
 </body>
