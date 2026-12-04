@@ -5,28 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paulo Jorge · Webdesign &amp; Comercial</title>
 <meta name="description" content="Webdesign &amp; Comercial unidos pelo crescimento da sua empresa. Sites completos, Landing Pages e BioSites.">
-<meta name="theme-color" content="#0B0B10">
+<meta name="theme-color" content="#121417">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paulo Jorge · Webdesign &amp; Comercial">
 <meta property="og:description" content="Webdesign &amp; Comercial unidos pelo crescimento da sua empresa.">
-<meta property="og:image" content="perfil.jpg">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.png" type="image/png">
+<meta property="og:image" content="https://biositepj.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<!-- A foto perfil.jpg deve ficar na mesma pasta deste index.html (nome todo em minúsculas). -->
 
-<!-- Aplica o tema salvo antes da página aparecer, para não piscar -->
-<script>
-(function () {
-  var tema = 'dark';
-  try {
-    var salvo = localStorage.getItem('pj-tema');
-    if (salvo === 'light' || salvo === 'dark') tema = salvo;
-  } catch (e) {}
-  document.documentElement.setAttribute('data-theme', tema);
-})();
-</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,20 +43,7 @@
   --speed: .22s;
   color-scheme: dark;
 }
-[data-theme="light"] {
-  color-scheme: light;
-  --bg: #D9DCE1;
-  --card: #F4F5F7;
-  --line: #C3C7CE;
-  --text: #121417;
-  --muted: #4A4F57;
-  --accent-text: #D9420B;
-  --sk: #CDD1D7;
-  --sk-hi: #E4E6EA;
-  --glow-soft: rgba(255, 90, 31, .12);
-  --glow: rgba(255, 90, 31, .22);
-  --glow-strong: rgba(255, 90, 31, .32);
-}
+
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -374,17 +354,11 @@ a.project-body { color: inherit; text-decoration: none; }
   box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 14px 40px rgba(255,90,31,.28), inset 0 1px 0 rgba(255,255,255,.06);
 }
 .avatar-icon span { font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 50px; line-height: 1; color: #E4E6EA; letter-spacing: -0.02em; transform: translateY(-1px); }
+.page { padding-top: 40px; }
 </style>
 </head>
 <body>
 <main class="page">
-
-  <header class="topbar">
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Mudar para o tema claro">
-      <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-      <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-    </button>
-  </header>
 
   <section class="profile">
     <div class="profile-row">
@@ -503,29 +477,7 @@ a.project-body { color: inherit; text-decoration: none; }
   <footer class="footer"><a class="footer-ig" href="https://www.instagram.com/paulojorge.br/" target="_blank" rel="noopener">Instagram · @paulojorge.br</a><br>© <span id="ano">2026</span> Paulo Jorge</footer>
 </main>
 
-<script>
-(function () {
-  var raiz = document.documentElement;
-  var botao = document.getElementById('theme-toggle');
-  var metaCor = document.querySelector('meta[name="theme-color"]');
-
-  function aplicar(tema) {
-    raiz.setAttribute('data-theme', tema);
-    botao.setAttribute('aria-label', tema === 'dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro');
-    if (metaCor) metaCor.setAttribute('content', tema === 'dark' ? '#0B0B10' : '#F4F4F8');
-  }
-
-  aplicar(raiz.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-
-  botao.addEventListener('click', function () {
-    var novo = raiz.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    aplicar(novo);
-    try { localStorage.setItem('pj-tema', novo); } catch (e) {}
-  });
-
-  document.getElementById('ano').textContent = new Date().getFullYear();
-})();
-</script>
+<script>document.getElementById('ano').textContent=new Date().getFullYear();</script>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
